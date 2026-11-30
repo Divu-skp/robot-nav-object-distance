@@ -1,0 +1,25 @@
+# Pinhole camera model used for distance estimation.
+#
+# Intrinsics are expressed at `reference_size` and rescaled automatically to the actual
+# frame size, so the same config works for 1280x720 originals and 640x360 training images.
+#
+# BDD100K is crowd-sourced dashcam footage and does NOT publish per-image intrinsics.
+#   * fx/fy: ASSUMED. 1000 px at 1280 px width  <=>  horizontal FOV = 2*atan(640/1000) = 65.2 deg,
+#            typical for a dashcam. On a real robot replace with values from
+#            `python -m navdet.distance.calibrate_camera` (checkerboard).
+#   * camera_height_m / horizon_y: FITTED from BDD100K car boxes by
+#            `python -m navdet.distance.calibrate_ground` (see README, "Ground-plane calibration").
+reference_size: [1280, 720]
+fx: 1000.0
+fy: 1000.0
+cx: 640.0
+cy: 360.0
+camera_height_m: 1.40     # metres above the ground plane
+horizon_y: 333.4          # image row of the horizon at reference_size (sets the camera pitch)
+
+# Uncertainty model used to fuse the two distance estimates (see navdet/distance/geometry.py).
+# Noise on the box bottom row relative to the horizon, at reference_size. For BDD100K this is dominated by the
+# horizon varying between dashcams (per-image horizon IQR 289-379 px, see docs/figures/ground_calibration.png),
+# so the ground-plane estimate is only trusted up close. On a rigidly mounted robot camera use ~4 px.
+bottom_edge_sigma_px: 30.0
+camera_height_sigma_m: 0.10

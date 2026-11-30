@@ -1,0 +1,23 @@
+# Real-world size priors per class, used by the "known size" distance estimate  Z = f * H / h.
+#
+#   height_m      typical real extent of the object along the measured box side
+#   side          which box side to measure: "height" (upright objects) or "max" (objects that may be
+#                 rotated / horizontally mounted, e.g. traffic lights, signs)
+#   rel_sigma     relative spread of the real size -> uncertainty of the size estimate
+#   ground        true if the object stands on the road, so the ground-plane estimate also applies
+#
+# Sources: US MUTCD (stop sign 30 in = 0.76 m, 28 in road cone = 0.71 m, 12 in 3-section signal head
+# ~1.0 m), typical vehicle dimensions. Values are priors, not ground truth: tune for your robot's world
+# (e.g. 0.45 m cones on a small indoor track).
+person:        {height_m: 1.70, side: height, rel_sigma: 0.10, ground: true}
+rider:         {height_m: 1.75, side: height, rel_sigma: 0.15, ground: true}
+car:           {height_m: 1.50, side: height, rel_sigma: 0.12, ground: true}
+truck:         {height_m: 3.00, side: height, rel_sigma: 0.30, ground: true}
+bus:           {height_m: 3.20, side: height, rel_sigma: 0.10, ground: true}
+bicycle:       {height_m: 1.05, side: height, rel_sigma: 0.15, ground: true}
+motorcycle:    {height_m: 1.15, side: height, rel_sigma: 0.15, ground: true}
+traffic_light: {height_m: 1.00, side: max,    rel_sigma: 0.30, ground: false}
+traffic_sign:  {height_m: 0.75, side: max,    rel_sigma: 0.35, ground: false}
+stop_sign:     {height_m: 0.76, side: max,    rel_sigma: 0.15, ground: false}
+traffic_cone:  {height_m: 0.71, side: height, rel_sigma: 0.25, ground: true}
+barrier:       {height_m: 1.00, side: height, rel_sigma: 0.40, ground: true}

@@ -1,0 +1,26 @@
+# datasets / downloads (multi-GB, never commit)
+*.zip
+datasets/
+data/
+
+# training outputs and model weights
+runs/
+*.pt
+*.onnx
+*_openvino_model/
+*.engine
+weights/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

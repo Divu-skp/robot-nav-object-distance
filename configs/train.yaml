@@ -1,0 +1,20 @@
+# Fine-tuning recipe (passed straight to ultralytics YOLO.train; any CLI --key=value overrides it).
+# Transfer learning: start from COCO-pretrained YOLO26 weights, re-head for our 12 classes.
+model: weights/yolo26n.pt
+data: ~/datasets/navdet/data.yaml
+epochs: 20          # ~10 min/epoch on an RTX 3050 laptop (data-loader bound); COCO init converges fast
+imgsz: 640
+batch: 16           # fits a 6 GB RTX 3050 with AMP
+workers: 8
+optimizer: auto
+cos_lr: true
+patience: 10
+close_mosaic: 5     # last epochs without mosaic -> boxes closer to real-image statistics
+fliplr: 0.5
+seed: 0
+deterministic: false
+amp: true
+plots: true
+project: runs/detect
+name: yolo26n_navdet
+exist_ok: true

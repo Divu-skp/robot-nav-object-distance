@@ -1,0 +1,46 @@
+# Single source of truth for the detector's class list.
+# Index order here == YOLO class id.
+names:
+  - person
+  - rider
+  - car
+  - truck
+  - bus
+  - bicycle
+  - motorcycle
+  - traffic_light
+  - traffic_sign
+  - stop_sign      # BDD "traffic sign" boxes confirmed as stop signs (see navdet.data.relabel_stop_signs)
+  - traffic_cone   # not labelled in BDD100K -> pseudo-labelled with YOLOE (navdet.data.pseudo_label)
+  - barrier        # not labelled in BDD100K -> pseudo-labelled with YOLOE (navdet.data.pseudo_label)
+
+# BDD100K category -> our class name. Categories not listed are dropped
+# ("train": 15 instances in val, irrelevant for a ground robot; lane/area are polylines).
+bdd_map:
+  person: person
+  pedestrian: person
+  rider: rider
+  car: car
+  truck: truck
+  bus: bus
+  bike: bicycle
+  bicycle: bicycle
+  motor: motorcycle
+  motorcycle: motorcycle
+  traffic light: traffic_light
+  traffic sign: traffic_sign
+
+# Pretty names used when annotating images, e.g. "Stop Sign, 3.2m".
+display:
+  person: Person
+  rider: Rider
+  car: Car
+  truck: Truck
+  bus: Bus
+  bicycle: Bicycle
+  motorcycle: Motorcycle
+  traffic_light: Traffic Light
+  traffic_sign: Traffic Sign
+  stop_sign: Stop Sign
+  traffic_cone: Cone
+  barrier: Barrier

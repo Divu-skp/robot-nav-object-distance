@@ -1,0 +1,18 @@
+# Model variants compared by `python -m navdet.optimize.benchmark` (paths relative to the project root).
+# Missing files are skipped, so this can be run while experiments are still in progress.
+variants:
+  # --- baseline vs lightweight backbone (same data, same recipe) ---
+  - {name: "YOLO26s (PyTorch)",            weights: runs/detect/yolo26s_navdet/weights/best.pt, device: 0,     half: false}
+  - {name: "YOLO26n (PyTorch)",            weights: runs/detect/yolo26n_navdet/weights/best.pt, device: 0,     half: false}
+  # --- GPU: reduced precision ---
+  - {name: "YOLO26n FP16 (PyTorch)",       weights: runs/detect/yolo26n_navdet/weights/best.pt, device: 0,     half: true}
+  - {name: "YOLO26s FP16 (PyTorch)",       weights: runs/detect/yolo26s_navdet/weights/best.pt, device: 0,     half: true}
+  # --- CPU: framework + quantisation ---
+  - {name: "YOLO26s (PyTorch)",            weights: runs/detect/yolo26s_navdet/weights/best.pt, device: cpu}
+  - {name: "YOLO26n (PyTorch)",            weights: runs/detect/yolo26n_navdet/weights/best.pt, device: cpu}
+  - {name: "YOLO26n ONNX Runtime",         weights: runs/detect/yolo26n_navdet/weights/best.onnx, device: cpu}
+  - {name: "YOLO26n OpenVINO",             weights: runs/detect/yolo26n_navdet/weights/best_openvino_model, device: cpu}
+  - {name: "YOLO26n OpenVINO INT8",        weights: runs/detect/yolo26n_navdet/weights/best_int8_openvino_model, device: cpu, precision: INT8}
+  # --- pruning (40% of conv weights zeroed, masked fine-tune) ---
+  - {name: "YOLO26n pruned 40% (PyTorch)", weights: runs/detect/yolo26n_navdet_pruned40/weights/best.pt, device: 0, half: false}
+  - {name: "YOLO26n pruned 40% (PyTorch)", weights: runs/detect/yolo26n_navdet_pruned40/weights/best.pt, device: cpu}
