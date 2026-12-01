@@ -40,6 +40,21 @@ STEPS = [
 ]
 
 
+def train_state(best: Path) -> str:
+    """'done' | 'partial' | 'new' for a training run, judged from its last.pt checkpoint.
+
+    Ultralytics strips the optimizer state from last.pt only when training finishes (also on early
+    stopping), so a checkpoint that still has it means the run was interrupted and can be resumed.
+    """
+    last = best.with_name("last.pt")
+    if not last.exists():
+        return "new"
+    import torch
+
+    ckpt = torch.load(last, map_location="cpu", weights_only=False)
+    return "done" if ckpt.get("optimizer") is None else "partial"
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--from", dest="start", default=None, help="first step to run")
@@ -56,7 +71,14 @@ def main() -> None:
         started = started or name == args.start
         if not started or (args.only and name not in args.only):
             continue
-        if output.exists() and not args.force:
+        if name.startswith("train_") and not args.force:
+            state = train_state(output)
+            if state == "done":
+                print(f"[skip] {name}: training already finished", flush=True)
+                continue
+            if state == "partial":  # interrupted (e.g. the launching session ended): continue where it stopped
+                cmd = [PY, "-m", "navdet.detection.train", f"model={output.with_name('last.pt')}", "resume=true"]
+        elif output.exists() and not args.force:
             print(f"[skip] {name}: {output.relative_to(ROOT) if output.is_relative_to(ROOT) else output} exists", flush=True)
             continue
         t0 = time.time()

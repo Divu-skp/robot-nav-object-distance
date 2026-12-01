@@ -1,0 +1,23 @@
+{
+  "train": {
+    "stop_sign": 263,
+    "traffic_cone": 1235,
+    "barrier": 63,
+    "vetoed": 1,
+    "images": 20779
+  },
+  "val": {
+    "stop_sign": 35,
+    "traffic_cone": 29,
+    "barrier": 4,
+    "vetoed": 0,
+    "images": 2000
+  },
+  "test": {
+    "stop_sign": 22,
+    "traffic_cone": 25,
+    "barrier": 0,
+    "vetoed": 0,
+    "images": 1000
+  }
+}

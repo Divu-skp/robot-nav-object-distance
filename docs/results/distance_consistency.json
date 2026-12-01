@@ -1,0 +1,51 @@
+{
+  "cars": 12466,
+  "median_ground_over_size": 0.693,
+  "by_range": [
+    {
+      "range_m": "0-10",
+      "n": 1422,
+      "median_ratio": 1.114,
+      "iqr_ratio": [
+        0.883,
+        1.453
+      ]
+    },
+    {
+      "range_m": "10-20",
+      "n": 2314,
+      "median_ratio": 0.944,
+      "iqr_ratio": [
+        0.645,
+        1.512
+      ]
+    },
+    {
+      "range_m": "20-30",
+      "n": 2017,
+      "median_ratio": 0.754,
+      "iqr_ratio": [
+        0.474,
+        1.367
+      ]
+    },
+    {
+      "range_m": "30-50",
+      "n": 2977,
+      "median_ratio": 0.573,
+      "iqr_ratio": [
+        0.343,
+        1.069
+      ]
+    },
+    {
+      "range_m": "50-80",
+      "n": 2768,
+      "median_ratio": 0.39,
+      "iqr_ratio": [
+        0.23,
+        0.737
+      ]
+    }
+  ]
+}

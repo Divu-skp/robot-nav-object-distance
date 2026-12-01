@@ -1,0 +1,21 @@
+{
+  "weights": "C:\\Users\\DWIVED KRISHNA\\OneDrive\\Documents\\Study_Materials\\Eric_Assignment_Placement\\runs\\detect\\yolo26n_navdet\\weights\\best.pt",
+  "split": "test",
+  "mAP50": 0.38136229871557464,
+  "mAP50_95": 0.21228598358847683,
+  "precision": 0.484988449023872,
+  "recall": 0.3854261675275094,
+  "per_class_mAP50_95": {
+    "person": 0.198302695049037,
+    "rider": 0.06525017444750794,
+    "car": 0.39548489568906253,
+    "truck": 0.32627321666544995,
+    "bus": 0.27055569009994757,
+    "bicycle": 0.09941731773988462,
+    "motorcycle": 0.05246259287254693,
+    "traffic_light": 0.1368384456539863,
+    "traffic_sign": 0.20412456169554818,
+    "stop_sign": 0.4619741765590346,
+    "traffic_cone": 0.12446205300123947
+  }
+}

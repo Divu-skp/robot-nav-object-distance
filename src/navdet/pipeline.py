@@ -42,10 +42,12 @@ class Detection:
 
 class NavPerception:
     def __init__(self, weights: str, camera_cfg: str | dict = "camera.yaml", priors: str | dict = "objects.yaml",
-                 conf: float = 0.3, imgsz: int = 640, device=None, classes: list[str] | None = None):
+                 conf: float = 0.3, imgsz: int = 640, device=None, classes: list[str] | None = None,
+                 dedup_iou: float = 0.7):
         from ultralytics import YOLO
 
         self.model = YOLO(weights, task="detect")
+        self.dedup_iou = dedup_iou
         self.camera_cfg = load_yaml(camera_cfg) if isinstance(camera_cfg, str) else camera_cfg
         self.priors = load_yaml(priors) if isinstance(priors, str) else priors
         self.conf, self.imgsz, self.device = conf, imgsz, device
@@ -58,11 +60,19 @@ class NavPerception:
         return self._estimators[(w, h)]
 
     def __call__(self, frame: np.ndarray) -> list[Detection]:
+        import torch
+        from torchvision.ops import batched_nms
+
         h, w = frame.shape[:2]
         r = self.model.predict(frame, conf=self.conf, imgsz=self.imgsz, device=self.device, verbose=False)[0]
         est = self.estimator(w, h)
+        b = r.boxes
+        # YOLO26 is NMS-free (one-to-one head); after a short fine-tune it still emits the occasional
+        # near-identical duplicate, so a cheap class-wise NMS at a high IoU removes only those.
+        keep = batched_nms(b.xyxy.float().cpu(), b.conf.float().cpu(), b.cls.cpu().long(), self.dedup_iou)
+        keep = sorted(keep.tolist())
         dets = []
-        for c, s, box in zip(r.boxes.cls.tolist(), r.boxes.conf.tolist(), r.boxes.xyxy.tolist()):
+        for c, s, box in zip(b.cls[keep].tolist(), b.conf[keep].tolist(), b.xyxy[keep].tolist()):
             name = r.names[int(c)]
             if self.keep and name not in self.keep:
                 continue
